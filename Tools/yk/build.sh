@@ -1,7 +1,8 @@
 #! /bin/sh
 
 set -eu
-
+# CPython default recursion limit is 1000, we need higher limit for AWFY Havlak.
+export EXTRA_CFLAGS="${EXTRA_CFLAGS:-} -DPy_DEFAULT_RECURSION_LIMIT=${RECURSION_LIMIT:-1500}"
 mkdir -p build-yk
 cd build-yk
 if [ ! -f Makefile ]; then
